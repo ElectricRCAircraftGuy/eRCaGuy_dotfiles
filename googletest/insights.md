@@ -43,8 +43,8 @@ _As you read and study the below documentation, save each one as (print it to) a
     1. **for dummies** <-- yes, AGAIN! AFTER doing and attempting to write a bunch of tests and mocks, then *come back* and re-read this document again! It will make sooo much more sense the 2nd time around after putting gtest and gmock principles into practice yourself first.
 
 ## Some subtle rules to remember in general:
-1. "Remember that the test order is undefined, so your code can't depend on a test preceding or following another" (https://github.com/google/googletest/blob/master/googletest/docs/advanced.md#sharing-resources-between-tests-in-the-same-test-suite).
-1. "**Important note:** gMock requires expectations to be set **before** the mock functions are called, otherwise the behavior is **undefined**. In particular, you mustn't interleave `EXPECT_CALL()`s and calls to the mock functions" (https://github.com/google/googletest/blob/master/googlemock/docs/for_dummies.md#using-mocks-in-tests)
+1. "Remember that the test order is undefined, so your code can't depend on a test preceding or following another" (https://google.github.io/googletest/advanced.html#sharing-resources-between-tests-in-the-same-test-suite).
+1. "**Important note:** gMock requires expectations to be set **before** the mock functions are called, otherwise the behavior is **undefined**. In particular, you mustn't interleave `EXPECT_CALL()`s and calls to the mock functions" (https://google.github.io/googletest/gmock_for_dummies.html#using-mocks-in-tests)
 
 ---
 
@@ -173,7 +173,7 @@ This question wasn't even *explicitly* asked by the OP, but the only reason I fo
 
 A: NO, you can NOT do this! Although it may *seem to work in testing*, according to Google, it produces *undefined behavior*. See general rule #2 above!
 
-> "**Important note:** gMock requires expectations to be set **before** the mock functions are called, otherwise the behavior is **undefined**. In particular, you mustn't interleave `EXPECT_CALL()`s and calls to the mock functions" (https://github.com/google/googletest/blob/master/googlemock/docs/for_dummies.md#using-mocks-in-tests)
+> "**Important note:** gMock requires expectations to be set **before** the mock functions are called, otherwise the behavior is **undefined**. In particular, you mustn't interleave `EXPECT_CALL()`s and calls to the mock functions" (https://google.github.io/googletest/gmock_for_dummies.html#using-mocks-in-tests)
 
 Therefore, this is NOT ALLOWED!
 
@@ -185,7 +185,7 @@ Therefore, this is NOT ALLOWED!
 // Google states: "**Important note:** gMock requires expectations to be set 
 // **before** the mock functions are called, otherwise the behavior is **undefined**. 
 // In particular, you mustn't interleave `EXPECT_CALL()`s and calls to the mock functions"
-// (https://github.com/google/googletest/blob/master/googlemock/docs/for_dummies.md#using-mocks-in-tests)
+// (https://google.github.io/googletest/gmock_for_dummies.html#using-mocks-in-tests)
 
 using ::testing::_;
 
@@ -449,13 +449,13 @@ If you think this whole answer should be added as a stand-alone file among the G
   [3]: https://www.foxitsoftware.com/pdf-reader/
   [4]: https://github.com/ElectricRCAircraftGuy/eRCaGuy_dotfiles/tree/master/googletest/gtest
   [5]: https://github.com/ElectricRCAircraftGuy/eRCaGuy_dotfiles/tree/master/googletest/gmock
-  [6]: https://github.com/google/googletest/blob/master/googlemock/docs/for_dummies.md#cardinalities-how-many-times-will-it-be-called
-  [7]: https://github.com/google/googletest/blob/master/googlemock/docs/for_dummies.md#using-multiple-expectations-multiexpectations
-  [8]: https://github.com/google/googletest/blob/master/googlemock/docs/for_dummies.md#all-expectations-are-sticky-unless-said-otherwise-stickyexpectations
-  [9]: https://github.com/google/googletest/blob/master/googlemock/docs/cook_book.md#performing-different-actions-based-on-the-arguments
+  [6]: https://google.github.io/googletest/gmock_for_dummies.html#cardinalities-how-many-times-will-it-be-called
+  [7]: https://google.github.io/googletest/gmock_for_dummies.html
+  [8]: https://google.github.io/googletest/gmock_for_dummies.html
+  [9]: https://google.github.io/googletest/gmock_cook_book.html#performing-different-actions-based-on-the-arguments
   [10]: https://www.google.com/search?sxsrf=ALeKk00e6UHbLaPL3B5-042GF9KQRt9QhA%3A1585335955965&ei=k05-Xq7LOri10PEPwL-ciA8&q=gmock%20multiple%20expect_call&oq=gmock%20multiple%20&gs_l=psy-ab.3.1.0l3j0i22i30l7.2786111.2787311..2789283...0.4..0.305.1339.0j8j0j1......0....1..gws-wiz.......0i71.e3x6IuEQpb0
-  [11]: https://github.com/google/googletest/blob/master/googlemock/docs/cheat_sheet.md#setting-expectations-expectcall
-  [12]: https://github.com/google/googletest/blob/master/googlemock/docs/cheat_sheet.md#side-effects
-  [13]: https://github.com/google/googletest/blob/master/googlemock/docs/cheat_sheet.md#using-a-function-functor-or-lambda-as-an-action
+  [11]: https://google.github.io/googletest/gmock_cheat_sheet.html
+  [12]: https://google.github.io/googletest/gmock_cheat_sheet.html
+  [13]: https://google.github.io/googletest/gmock_cheat_sheet.html
   [14]: https://bazel.build/
 
