@@ -36,3 +36,18 @@ Icon=/home/gabriel/Downloads/Install_Files/Bambu_Lab/bambu_studio_logo1.png
 Terminal=false
 Type=Application
 StartupNotify=true
+# Note: has no effect on Ubuntu program menus since Ubuntu doesn't group programs by categories.
+Categories=Graphics;3DPrinting;
+# Allow Bambu Lab's MakerWorld.com to use this application to "Open in Bambu Studio". You
+# may also need to run this:
+# ```bash
+# chmod +x ~/.local/share/applications/bambu_studio_v2.9.2.65.desktop
+# xdg-mime default bambu_studio_v2.9.2.65.desktop x-scheme-handler/bambustudio
+# update-desktop-database ~/.local/share/applications
+# # verify
+# xdg-mime query default x-scheme-handler/bambustudio
+# # test it
+# xdg-open "bambustudio://open?test=1"
+# # Then manually restart the Chrome browser
+# ```
+MimeType=application/stl;application/3mf;application/vnd.ms-3mfdocument;x-scheme-handler/bambustudio;
